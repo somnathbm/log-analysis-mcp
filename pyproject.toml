@@ -1,0 +1,14 @@
+[project]
+name = "log-analysis-mcp-server"
+version = "0.1.0"
+description = "Minimal MCP Server for microservice log analysis"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp==2.8.0",
+    "asyncssh==2.20.0",
+    "pyyaml==6.0.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,5 @@
+2025-05-17 08:00:02.100 INFO [auth-service] Auth service starting...
+2025-05-17 08:02:20.100 WARN [auth-service] Memory usage at 85%
+2025-05-17 08:02:25.200 ERROR [auth-service] java.lang.OutOfMemoryError: Java heap space
+2025-05-17 08:02:30.500 FATAL [auth-service] Service shutting down due to OutOfMemoryError
+2025-05-17 08:03:45.100 INFO [auth-service] Auth service restarted by systemd

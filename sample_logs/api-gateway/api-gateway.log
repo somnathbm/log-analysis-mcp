@@ -1,0 +1,7 @@
+2025-05-17 08:00:01.123 INFO [api-gateway] Server started on port 8080
+2025-05-17 08:01:15.456 INFO [api-gateway] GET /api/users - 200 OK (45ms)
+2025-05-17 08:02:30.111 WARN [api-gateway] Slow response from auth-service (2500ms)
+2025-05-17 08:02:45.222 ERROR [api-gateway] Connection refused to auth-service:8081
+2025-05-17 08:02:50.444 ERROR [api-gateway] POST /api/login - 503 Service Unavailable
+2025-05-17 08:03:10.777 ERROR [api-gateway] All retry attempts exhausted for auth-service
+2025-05-17 08:04:00.999 INFO [api-gateway] Connection to auth-service restored

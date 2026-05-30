@@ -1,0 +1,35 @@
+# Service-to-host mapping for SSH-based log access
+# --------------------------------------------------
+# Each service entry defines where to SSH and where the log file lives.
+#
+# Fields:
+#   host:     IP or hostname of the remote machine
+#   user:     SSH username
+#   log_path: Absolute path to the log file on that host
+#   key_file: (optional) Path to SSH private key. If omitted, uses default ~/.ssh/id_rsa
+#   port:     (optional) SSH port, defaults to 22
+
+services:
+  device-information-service:
+    host: ngp2inst02pvdcco.nextgen.ncw.charter.com
+    user: provservices
+    log_path: /var/log/device-information-service/device-information-service.log
+
+  activation-service:
+    host: ngp2inst02pvdcco.nextgen.ncw.charter.com
+    user: provservices
+    log_path: /var/log/activation-service/activation-service.log
+
+# Service dependency map
+# When an error occurs in a service, these are the related services to check.
+# Format: service_name: [list of services it depends on]
+dependencies:
+  device-information-service: [activation-service]
+  activation-service: [device-information-service]
+
+# SSH defaults (applied to all services unless overridden)
+ssh_defaults:
+  port: 22
+  key_file: ~/.ssh/id_rsa
+  # connect_timeout in seconds
+  connect_timeout: 10
